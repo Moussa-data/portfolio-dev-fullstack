@@ -1287,10 +1287,10 @@ footer p { margin-bottom: 15px; color: var(--text-light-muted); }
    remplacent les anciennes déclarations du header et du hero.
    ============================================================ */
 :root {
-  --dark-bg: #070B14;
-  --dark-bg-2: #070B14;
-  --dark-card: #0E1524;
-  --border-dark: #1F2A40;
+  --dark-bg: #0B1428;       /* bleu marine WaneCraft */
+  --dark-bg-2: #0B1428;
+  --dark-card: #121E3A;     /* cartes : un ton au-dessus du fond */
+  --border-dark: #24335A;
   --text-light-muted: #AEB6C6;
   --accent-on-dark: #3B82F6;   /* bleu plus clair, lisible sur fond sombre */
   --font-display: 'Space Grotesk', 'Inter', Arial, sans-serif;
@@ -2192,3 +2192,25 @@ html { scroll-padding-top: 84px; }   /* les ancres ne passent plus sous le menu 
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ============================================================
+   IDENTITÉ WANECRAFT (décembre 2026)
+   Palette : bleu marine #0B1428, bleu électrique #2563EB,
+   blanc #FFFFFF, gris ardoise #64748B.
+   Le gris ardoise sert aux textes secondaires sur fond blanc ;
+   sur fond gris clair on garde #55617A (contraste suffisant).
+   ============================================================ */
+.wanecraft-logo { display: block; width: 154px; height: 32px; }
+footer .wanecraft-logo { width: 173px; height: 36px; }
+.logo:hover .wanecraft-logo { opacity: 0.85; }
+@media (max-width: 480px) {
+  .wanecraft-logo { width: 135px; height: 28px; }
+}
+.hero-kicker { text-wrap: balance; }
+.benefits .benefit-title { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--white); margin-bottom: 6px; }
+#projets .project-note { color: #FBBF24; font-size: 14px; margin-bottom: 18px; }
+#projets .project-image { background: #0E1830; }
+#projets .project-image-phone img, .phone-frame { border-color: #24335A; }
+/* Le slogan est plus long que l'ancien titre : taille ajustée pour tenir sur 3 lignes */
+#accueil .hero-text h1 { font-size: clamp(34px, 3.5vw, 50px); }
