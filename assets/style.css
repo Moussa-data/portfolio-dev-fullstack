@@ -2084,3 +2084,111 @@ footer .logo-mark { width: 36px; height: 36px; }
 }
 
 .legal-page h2 { text-align: left; font-size: 1.35rem; }
+
+/* ============================================================
+   AMÉLIORATIONS DÉCEMBRE 2026
+   Accessibilité (focus clavier, lien d'évitement, mouvement réduit),
+   bénéfices clients, carte Atelier Ampère, badges de statut.
+   ============================================================ */
+
+/* ---------- Accessibilité ---------- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -80px; z-index: 2000;
+  background: var(--white); color: var(--dark-bg);
+  padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* Focus clavier bien visible partout (anneau double : lisible sur fond clair ET sombre) */
+:focus-visible {
+  outline: 3px solid #93C5FD;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(7, 11, 20, 0.85);
+  border-radius: 6px;
+}
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form select:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+html { scroll-padding-top: 84px; }   /* les ancres ne passent plus sous le menu fixe */
+
+/* Contrastes relevés (texte secondaire sur fond clair) */
+.contact-form label .optional, .form-footer, .form-legend { color: #475569; }
+.contact-form label .required { color: #B91C1C; }
+/* #64748b sur fond gris clair = 4,3:1 (insuffisant) → #55617A = 5,6:1 */
+:root { --text-muted: #55617A; }
+#projets .project-card-cta p { color: #fff; }
+.form-legend { font-size: 13px; margin-top: 10px; text-align: left; }
+.form-legend .required { color: #B91C1C; font-weight: 700; }
+
+/* ---------- Hero : les 3 bénéfices tiennent sur petit écran ---------- */
+.hero-techs { flex-wrap: wrap; }
+
+/* ---------- Bénéfices clients ---------- */
+.benefits {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.benefits li {
+  background: var(--dark-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+}
+.benefits i { color: var(--accent-on-dark); font-size: 20px; margin-bottom: 12px; }
+.benefits h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--white); margin-bottom: 6px; }
+.benefits p { color: var(--text-light-muted); font-size: 15px; }
+
+/* ---------- Badges de statut ---------- */
+.project-badge-demo { background: rgba(59, 130, 246, 0.16); color: #93C5FD; }
+.project-badge-beta { background: rgba(45, 212, 191, 0.14); color: #5EEAD4; }
+
+/* ---------- Carte phare : capture de site (Atelier Ampère) ---------- */
+.project-featured-site { align-items: center; }
+.project-featured-shot {
+  display: block;
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+.project-featured-shot img { display: block; width: 100%; height: auto; }
+.project-featured .project-links { margin-top: 24px; }
+
+/* Capture de site dans une carte : on garde le bord gauche (logo, titre) visible */
+#projets .project-image img { object-position: left top; }
+
+/* Maquette téléphone dans une carte : on montre le haut de l'écran, centré */
+#projets .project-image-phone { display: flex; justify-content: center; align-items: flex-start; padding-top: 22px; }
+#projets .project-image-phone img { width: 46%; height: auto; object-fit: initial; border-radius: 18px 18px 0 0; border: 5px solid #1F2A40; border-bottom: none; }
+
+/* La carte « Votre projet » occupe toute la largeur sous les deux projets */
+#projets .project-card-cta { grid-column: 1 / -1; }
+#projets .project-card-cta .project-cta-content { padding-top: 36px; padding-bottom: 36px; }
+
+@media (max-width: 768px) {
+  .benefits { grid-template-columns: 1fr; }
+  .project-featured-shot { order: -1; }
+}
+
+/* ---------- Mouvement réduit ----------
+   Si la personne a demandé moins d'animations dans son système,
+   on coupe les animations, les transitions et le défilement doux. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
