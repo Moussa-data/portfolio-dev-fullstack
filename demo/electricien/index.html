@@ -17,25 +17,28 @@
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
+  <a href="#haut" class="lien-evitement">Aller au contenu</a>
+
   <!-- Bandeau d'honnêteté : c'est un projet de portfolio, pas une vraie entreprise -->
   <div class="bandeau-demo">
-    <p>Site de démonstration : Atelier Ampère est une entreprise fictive. Conçu et codé par
+    <p>Site de démonstration : <span data-config="nom">Atelier Ampère</span> est une entreprise fictive. Conçu et codé par
       <a href="/">Moussa Wane Camara</a>, développeur web freelance.</p>
   </div>
 
   <header class="entete">
     <div class="conteneur entete-ligne">
-      <a href="#haut" class="logo" aria-label="Atelier Ampère, retour en haut">
+      <a href="#haut" class="logo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3"/><rect class="logo-manette" x="9" y="6" width="6" height="7" rx="1"/></svg>
-        <span>Atelier Ampère</span>
+        <span data-config="nom">Atelier Ampère</span>
       </a>
 
       <nav class="nav" aria-label="Navigation principale">
         <a href="#services">Services</a>
+        <a href="#realisations">Réalisations</a>
         <a href="#zone">Zone</a>
         <a href="#methode">Méthode</a>
         <a href="#devis">Devis</a>
@@ -46,15 +49,15 @@
           <svg class="icone-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
           <svg class="icone-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
         </button>
-        <a href="tel:+33100000000" class="bouton bouton-jaune bouton-appel">
+        <a href="tel:+33100000000" data-config-tel class="bouton bouton-jaune bouton-appel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-          <span>01 00 00 00 00</span>
+          <span class="visuellement-cache">Appeler le </span><span class="bouton-appel-numero" data-config="telephone">01 00 00 00 00</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main id="haut">
+  <main id="haut" tabindex="-1">
 
     <!-- ================= HERO ================= -->
     <section class="hero">
@@ -64,7 +67,7 @@
           <p class="hero-sous">Dépannage, mise aux normes, rénovation et bornes de recharge dans l'ouest parisien. Un seul interlocuteur, du diagnostic à l'attestation Consuel.</p>
           <div class="hero-boutons">
             <a href="#devis" class="bouton bouton-plein">Demander un devis gratuit</a>
-            <a href="tel:+33100000000" class="bouton bouton-contour">Panne ? Appelez-nous</a>
+            <a href="tel:+33100000000" data-config-tel class="bouton bouton-contour">Panne ? Appelez-nous</a>
           </div>
           <ul class="hero-preuves">
             <li><strong>24 h</strong> pour un dépannage en semaine</li>
@@ -73,15 +76,26 @@
           </ul>
         </div>
 
-        <!-- Les trois fils d'une installation : phase, neutre, terre -->
-        <div class="hero-fils" aria-hidden="true">
-          <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet">
-            <path class="fil fil-phase"  d="M400 70 C 260 70, 250 210, 120 210 L 40 210"/>
-            <path class="fil fil-neutre" d="M400 150 C 290 150, 280 240, 120 240 L 40 240"/>
-            <path class="fil fil-terre-fond" d="M400 330 C 260 330, 250 270, 120 270 L 40 270"/>
-            <path class="fil-terre" d="M400 330 C 260 330, 250 270, 120 270 L 40 270"/>
-            <rect class="bornier" x="20" y="190" width="44" height="100" rx="6"/>
-            <circle class="vis" cx="42" cy="210" r="6"/><circle class="vis" cx="42" cy="240" r="6"/><circle class="vis" cx="42" cy="270" r="6"/>
+        <!-- Visuel : les trois fils (phase, neutre, terre) arrivent sur un tableau électrique.
+             Sur téléphone, le même dessin passe sous le texte, en bandeau. -->
+        <div class="hero-visuel" aria-hidden="true">
+          <svg viewBox="0 0 420 360" preserveAspectRatio="xMidYMid meet">
+            <path class="fil fil-phase"  d="M420 60 C 330 60, 330 132, 236 132"/>
+            <path class="fil fil-neutre" d="M420 180 C 350 180, 330 180, 236 180"/>
+            <path class="fil fil-terre-fond" d="M420 300 C 330 300, 330 228, 236 228"/>
+            <path class="fil-terre" d="M420 300 C 330 300, 330 228, 236 228"/>
+            <rect class="tableau" x="24" y="60" width="216" height="240" rx="16"/>
+            <rect class="tableau-rail" x="44" y="92" width="176" height="64" rx="6"/>
+            <rect class="tableau-rail" x="44" y="204" width="176" height="64" rx="6"/>
+            <g class="tableau-module">
+              <rect x="52" y="100" width="24" height="48" rx="3"/><rect x="82" y="100" width="24" height="48" rx="3"/>
+              <rect x="112" y="100" width="24" height="48" rx="3"/><rect x="142" y="100" width="24" height="48" rx="3"/>
+              <rect x="52" y="212" width="24" height="48" rx="3"/><rect x="82" y="212" width="24" height="48" rx="3"/>
+              <rect x="112" y="212" width="24" height="48" rx="3"/>
+            </g>
+            <rect class="tableau-general" x="176" y="100" width="36" height="48" rx="3"/>
+            <rect class="tableau-general" x="146" y="212" width="36" height="48" rx="3"/>
+            <circle class="tableau-voyant" cx="200" cy="236" r="7"/>
           </svg>
         </div>
       </div>
@@ -93,7 +107,7 @@
         <h2>Nos services</h2>
         <p class="section-intro">Du petit dépannage à la rénovation complète, un seul interlocuteur pour toute votre électricité.</p>
 
-        <ul class="services">
+        <ul class="services" id="listeServices">
           <li class="service">
             <span class="service-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d='M13 2 4 14h7l-1 8 9-12h-7l1-8z'/></svg></span>
             <h3>Dépannage</h3>
@@ -152,14 +166,28 @@
       </div>
     </section>
 
+    <!-- ================= RÉALISATIONS =================
+         Le contenu est généré depuis config.js (realisations).
+         En démonstration : des dessins, annoncés comme fictifs. -->
+    <section class="section section-alt" id="realisations">
+      <div class="conteneur">
+        <h2>Exemples de réalisations</h2>
+        <p class="section-intro">Quelques chantiers types. Ce site étant une démonstration, ce sont des illustrations de chantiers fictifs : sur le site d'un vrai artisan, on y met ses propres photos.</p>
+        <ul class="realisations" id="listeRealisations">
+          <li class="realisation"><figure><figcaption><h3>Remplacement de tableau</h3><p class="realisation-lieu">Pavillon, Garches</p><p>Ancien tableau à fusibles remplacé par un tableau neuf avec différentiels. Chantier fictif.</p></figcaption></figure></li>
+          <li class="realisation"><figure><figcaption><h3>Borne de recharge 7 kW</h3><p class="realisation-lieu">Maison, Vaucresson</p><p>Borne murale dans le garage, ligne dédiée depuis le tableau. Chantier fictif.</p></figcaption></figure></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= ZONE ================= -->
-    <section class="section section-alt" id="zone">
+    <section class="section" id="zone">
       <div class="conteneur zone-grille">
         <div>
           <h2>Zone d'intervention</h2>
-          <p class="section-intro">Basés à Vaucresson, nous intervenons dans un rayon de 20 minutes. Pour une borne de recharge ou une rénovation complète, nous nous déplaçons plus loin sur devis.</p>
+          <p class="section-intro">Basés à <span data-config="ville">Vaucresson</span>, nous intervenons dans un rayon de 20 minutes. Pour une borne de recharge ou une rénovation complète, nous nous déplaçons plus loin sur devis.</p>
         </div>
-        <ul class="communes">
+        <ul class="communes" id="listeCommunes">
           <li class="commune-base">Vaucresson</li>
           <li>Garches</li><li>Marnes-la-Coquette</li><li>Saint-Cloud</li><li>Ville-d'Avray</li>
           <li>Sèvres</li><li>Chaville</li><li>Rueil-Malmaison</li><li>Suresnes</li>
@@ -170,7 +198,7 @@
     </section>
 
     <!-- ================= MÉTHODE (vraie séquence : numérotée) ================= -->
-    <section class="section" id="methode">
+    <section class="section section-alt" id="methode">
       <div class="conteneur">
         <h2>Comment ça se passe</h2>
         <ol class="etapes">
@@ -199,8 +227,10 @@
     </section>
 
     <!-- ================= GARANTIES ================= -->
-    <section class="section section-alt">
-      <div class="conteneur garanties">
+    <section class="section" aria-labelledby="titre-garanties">
+      <div class="conteneur">
+      <h2 id="titre-garanties">Nos garanties</h2>
+      <div class="garanties">
         <div class="garantie">
           <h3>Habilitation électrique</h3>
           <p>Interventions réalisées par des électriciens habilités, selon la norme NF C 15-100.</p>
@@ -214,37 +244,44 @@
           <p>Vos travaux sont couverts pendant 10 ans. L'attestation est jointe à chaque devis.</p>
         </div>
       </div>
+      <p class="note-demo">Démonstration : ces garanties sont des exemples. Sur le site d'un vrai artisan, seules ses qualifications et assurances réelles sont affichées, justificatifs à l'appui.</p>
+      </div>
     </section>
 
     <!-- ================= DEVIS ================= -->
-    <section class="section" id="devis">
+    <section class="section section-alt" id="devis">
       <div class="conteneur devis-grille">
         <div class="devis-texte">
           <h2>Demander un devis</h2>
           <p class="section-intro">Décrivez votre besoin en quelques lignes. Une photo du tableau électrique nous aide souvent à vous répondre plus vite.</p>
           <div class="devis-urgence">
             <p><strong>Urgence ?</strong> Ne remplissez pas le formulaire, appelez directement.</p>
-            <a href="tel:+33100000000" class="bouton bouton-jaune">01 00 00 00 00</a>
+            <a href="tel:+33100000000" data-config-tel class="bouton bouton-jaune" data-config="telephone">01 00 00 00 00</a>
           </div>
         </div>
 
-        <form class="formulaire" id="formulaireDevis" novalidate>
+        <form class="formulaire" id="formulaireDevis" novalidate aria-describedby="note-formulaire">
+          <p class="formulaire-legende champ-large">Les champs marqués d'une <span class="requis" aria-hidden="true">*</span><span class="visuellement-cache">étoile</span> sont obligatoires.</p>
+          <div class="formulaire-resume champ-large" id="resumeErreurs" role="alert" hidden></div>
+
           <div class="champ">
-            <label for="nom">Nom</label>
-            <input type="text" id="nom" name="nom" autocomplete="name" required>
+            <label for="nom">Nom <span class="requis" aria-hidden="true">*</span></label>
+            <input type="text" id="nom" name="nom" autocomplete="name" required aria-required="true" aria-describedby="erreur-nom">
             <span class="champ-erreur" id="erreur-nom"></span>
           </div>
           <div class="champ">
-            <label for="telephone">Téléphone</label>
-            <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" required>
+            <label for="telephone">Téléphone <span class="requis" aria-hidden="true">*</span></label>
+            <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="aide-telephone erreur-telephone">
+            <span class="champ-aide" id="aide-telephone">Exemple : 06 12 34 56 78</span>
             <span class="champ-erreur" id="erreur-telephone"></span>
           </div>
           <div class="champ">
-            <label for="commune">Commune</label>
-            <input type="text" id="commune" name="commune" list="liste-communes" autocomplete="address-level2" required>
+            <label for="commune">Commune des travaux <span class="requis" aria-hidden="true">*</span></label>
+            <input type="text" id="commune" name="commune" list="liste-communes" autocomplete="address-level2" required aria-required="true" aria-describedby="aide-commune erreur-commune">
             <datalist id="liste-communes">
               <option value="Vaucresson"><option value="Garches"><option value="Saint-Cloud"><option value="Sèvres"><option value="Rueil-Malmaison"><option value="Versailles">
             </datalist>
+            <span class="champ-aide" id="aide-commune" aria-live="polite">Nous intervenons autour de Vaucresson.</span>
             <span class="champ-erreur" id="erreur-commune"></span>
           </div>
           <div class="champ">
@@ -260,18 +297,19 @@
             </select>
           </div>
           <div class="champ champ-large">
-            <label for="message">Votre besoin</label>
+            <label for="message">Votre besoin <span class="facultatif">(facultatif)</span></label>
             <textarea id="message" name="message" rows="4" placeholder="Ex. : le disjoncteur saute dès qu'on lance le four et le lave-linge en même temps."></textarea>
           </div>
           <div class="champ champ-large">
-            <label for="photo">Photo (facultatif)</label>
-            <input type="file" id="photo" name="photo" accept="image/*">
+            <label for="photo">Photo <span class="facultatif">(facultatif)</span></label>
+            <input type="file" id="photo" name="photo" accept="image/*" aria-describedby="aide-photo">
+            <span class="champ-aide" id="aide-photo">Une photo du tableau électrique aide à répondre plus vite. En démonstration, elle reste sur votre appareil.</span>
           </div>
           <div class="champ-large formulaire-bas">
             <button type="submit" class="bouton bouton-plein">Envoyer ma demande</button>
-            <p class="formulaire-note">Démonstration : le formulaire vérifie les champs mais n'envoie rien.</p>
+            <p class="formulaire-note" id="note-formulaire">Démonstration : le formulaire vérifie les champs mais n'envoie aucune donnée.</p>
           </div>
-          <p class="formulaire-merci champ-large" id="merci" role="status" hidden></p>
+          <p class="formulaire-merci champ-large" id="merci" role="status" tabindex="-1" hidden></p>
         </form>
       </div>
     </section>
@@ -279,11 +317,21 @@
 
   <footer class="pied">
     <div class="conteneur pied-ligne">
-      <p><strong>Atelier Ampère</strong> · entreprise fictive, site de démonstration.</p>
+      <p><strong data-config="nom">Atelier Ampère</strong> · entreprise fictive, site de démonstration.</p>
       <p>Conception et code : <a href="/">Moussa Wane Camara</a>, développeur web freelance à Vaucresson.</p>
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <!-- Barre d'action visible sur téléphone uniquement (voir style.css) -->
+  <div class="barre-mobile" id="barreMobile">
+    <a href="tel:+33100000000" data-config-tel class="bouton bouton-contour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      Appeler
+    </a>
+    <a href="#devis" class="bouton bouton-plein">Devis gratuit</a>
+  </div>
+
+  <script src="config.js?v=1"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

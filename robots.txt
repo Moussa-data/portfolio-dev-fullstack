@@ -1,0 +1,8 @@
+# Tout le site est ouvert aux moteurs de recherche.
+# Les pages qui ne doivent pas apparaître dans Google (page de remerciement,
+# site de démonstration) portent déjà une balise « noindex » : il ne faut pas
+# les bloquer ici, sinon Google ne pourrait pas lire cette balise.
+User-agent: *
+Allow: /
+
+Sitemap: https://moussa-wanecamara.netlify.app/sitemap.xml
